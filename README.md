@@ -59,13 +59,17 @@ build_psp.bat
 ```
 
 Needs Docker Desktop. It builds inside the [pspdev](https://pspdev.github.io/)
-SDK image, which includes the PSP port of raylib, and writes
-`build-psp\EBOOT.PBP`.
+SDK image, which includes the PSP port of raylib, and writes:
 
-To play, copy `EBOOT.PBP` to the memory stick as
+- `build-psp\EBOOT.PBP`, the usual homebrew format.
+- `build-psp\WitchShooter.cso` and `WitchShooter.iso`, the same game as a
+  PSP disc image, for emulators and front-ends that only list `.iso`/`.cso`
+  files. `psp/make_cso.py` builds these.
+
+To play on a PSP, copy `EBOOT.PBP` to the memory stick as
 `PSP/GAME/WitchShooter/EBOOT.PBP`. Like all homebrew, it needs a PSP running
-custom firmware, or the [PPSSPP](https://www.ppsspp.org/) emulator (open the
-`EBOOT.PBP` directly).
+custom firmware. In the [PPSSPP](https://www.ppsspp.org/) emulator, open any
+of the three files.
 
 ## The level
 
@@ -110,6 +114,7 @@ and gameplay uses no randomness. Aimed shots still aim at your current position.
 | `src/gfx.h` | Drawing primitives used by `draw.c` |
 | `src/main_desktop.c`, `src/gfx_raylib.c`, `src/audio_raylib.c` | PC entry point, drawing and audio (plain raylib) |
 | `src/main_psp.c`, `src/gfx_psp.c`, `src/audio_psp.c` | PSP entry point and screen layouts, batched drawing, audio mixer |
+| `psp/make_cso.py` | Packs the PSP build into a disc image (`.iso` and `.cso`) |
 
 The PSP port of raylib has a few gaps that the PSP files work around:
 
